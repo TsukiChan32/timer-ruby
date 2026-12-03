@@ -40,9 +40,9 @@ def render(remaining, total, paused, done)
   filled = (ratio * bar_w).round
   bar = "█" * filled + "░" * (bar_w - filled)
 
-  status = if done then "KONIEC!"
+  status = if done then "END!"
            elsif paused then "PAUZA"
-           else "odliczanie..."
+           else "counting..."
            end
 
   lines = big_text(fmt(remaining.ceil)) + [
@@ -50,7 +50,7 @@ def render(remaining, total, paused, done)
     "[#{bar}] #{(ratio * 100).floor}%",
     status,
     "",
-    "spacja: pauza   r: reset   q: wyjście"
+    "space: paused   r: reset   q: exit"
   ]
 
   out = +"\e[H\e[J" # kursor na górę + wyczyść ekran
@@ -64,7 +64,7 @@ def render(remaining, total, paused, done)
 end
 
 total = parse_duration(ARGV[0] || "25m")
-abort "Użycie: ruby timer.rb [25m | 1h30m | 90s | 300]" if total <= 0
+abort "Usage: ruby timer.rb [25m | 1h30m | 90s | 300]" if total <= 0
 
 now = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
 remaining = total.to_f
